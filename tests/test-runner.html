@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cyber Hashira Academy — Test Runner</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    body { padding: 2rem; max-width: 900px; margin: 0 auto; background: var(--bg-primary); }
+    .suite-card { margin-bottom: 1.5rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; }
+    .test-item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.9rem; }
+    .test-item:last-child { border: none; }
+  </style>
+</head>
+<body>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <div>
+      <h1 style="color: var(--text-primary); font-size: 1.6rem;">Cyber Hashira Academy Automated Tests</h1>
+      <p style="color: var(--text-muted); margin: 0;">In-Browser Client-Side Verification Suite</p>
+    </div>
+    <a href="../index.html" class="btn btn-outline">Back to Academy</a>
+  </div>
+
+  <div id="test-summary" class="callout callout-info" style="margin-bottom: 2rem;">
+    Running test suites...
+  </div>
+
+  <div id="test-results-container"></div>
+
+  <script type="module">
+    import { TestRunner } from './test-framework.js';
+    import { registerAllTests } from './unit.test.js';
+
+    async function runBrowserTests() {
+      const runner = new TestRunner();
+      registerAllTests(runner);
+      const results = await runner.run();
+
+      const summaryEl = document.getElementById('test-summary');
+      summaryEl.className = results.failed === 0 ? 'callout callout-success' : 'callout callout-danger';
+      summaryEl.innerHTML = `
+        <strong>${results.failed === 0 ? '✓ ALL TESTS PASSED' : '✕ TESTS FAILED'}</strong>: 
+        ${results.passed} passed, ${results.failed} failed out of ${results.total} total tests.
+      `;
+
+      const container = document.getElementById('test-results-container');
+      container.innerHTML = results.details.map(suite => `
+        <div class="suite-card">
+          <h3 style="font-size: 1.1rem; color: var(--accent-cyan); margin-bottom: 0.75rem;">📁 ${suite.name}</h3>
+          <div>
+            ${suite.tests.map(t => `
+              <div class="test-item">
+                <span style="color: var(--text-primary);">${t.name}</span>
+                <span class="badge ${t.status === 'PASSED' ? 'badge-emerald' : 'badge-danger'}">${t.status}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    runBrowserTests();
+  </script>
+</body>
+</html>

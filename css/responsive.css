@@ -1,0 +1,91 @@
+/* ==========================================================================
+   CYBER HASHIRA ACADEMY — Responsive Layout & Media Queries
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .col-span-8, .col-span-7 {
+    grid-column: span 6;
+  }
+  .col-span-5, .col-span-4 {
+    grid-column: span 6;
+  }
+  .lesson-layout {
+    grid-template-columns: 240px 1fr;
+  }
+  .lab-workspace-grid {
+    grid-template-columns: 320px 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+  html[dir="rtl"] .app-sidebar {
+    transform: translateX(100%);
+  }
+  .app-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+  .app-main {
+    margin-inline-start: 0 !important;
+  }
+  .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+  .lesson-sidebar-toc {
+    display: none;
+  }
+  .lab-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+  .http-repeater-container {
+    grid-template-columns: 1fr;
+  }
+  .header-search-btn {
+    min-width: 140px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .col-span-12, .col-span-8, .col-span-7, .col-span-6, .col-span-5, .col-span-4, .col-span-3 {
+    grid-column: span 1;
+  }
+  .page-container {
+    padding: 1rem;
+  }
+  .rank-hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rank-hero-left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .lesson-article {
+    padding: 1.25rem;
+  }
+  .header-search-btn span.search-shortcut-key {
+    display: none;
+  }
+  .view-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-search-btn {
+    display: none;
+  }
+  .modal-content {
+    margin: 0.5rem;
+    max-height: 94vh;
+  }
+}

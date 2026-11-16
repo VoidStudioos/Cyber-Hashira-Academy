@@ -1,0 +1,23 @@
+{
+  "name": "cyber-hashira-academy",
+  "version": "1.0.0",
+  "description": "Professional Web Security & Bug Bounty Learning Management System",
+  "type": "module",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve -s . -l 3000",
+    "serve": "python -m http.server 3000",
+    "test": "node tests/node-runner.js"
+  },
+  "keywords": [
+    "cybersecurity",
+    "lms",
+    "web-security",
+    "bug-bounty",
+    "appsec",
+    "pentesting",
+    "educational-platform"
+  ],
+  "author": "Cyber Hashira Security Team",
+  "license": "MIT"
+}
