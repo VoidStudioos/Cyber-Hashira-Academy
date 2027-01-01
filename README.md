@@ -1,5 +1,7 @@
 # Cyber Hashira Academy
 
+[نسخه فارسی (Persian README)](README.fa.md)
+
 A local-first, bilingual (Persian RTL / English LTR) Web Security and Bug Bounty Learning Management System (LMS) built with vanilla HTML5, CSS3, and JavaScript ES Modules.
 
 ## What It Does
