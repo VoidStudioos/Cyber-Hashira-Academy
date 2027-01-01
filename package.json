@@ -7,6 +7,7 @@
   "scripts": {
     "start": "npx serve -s . -l 3000",
     "serve": "python -m http.server 3000",
+    "check": "node -e \"const fs=require('fs'),p=require('path'),cp=require('child_process');function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){if(e.name==='.git'||e.name==='node_modules')continue;const f=p.join(d,e.name);if(e.isDirectory())walk(f);else if(e.name.endsWith('.js'))cp.execFileSync(process.execPath,['--check',f],{stdio:'inherit'});else if(e.name.endsWith('.json'))JSON.parse(fs.readFileSync(f,'utf8'));}}walk('.');\"",
     "test": "node tests/node-runner.js"
   },
   "keywords": [
